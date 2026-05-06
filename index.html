@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №8</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="hero">
+    <div>
+        <p class="eyebrow">Лабораторна робота</p>
+        <h1>Лабораторна робота №8</h1>
+        <p>Інтерактивна світла сторінка з окремим запуском кожного завдання.</p>
+    </div>
+</header>
+
+<nav class="task-nav" aria-label="Навігація по завданнях">
+    <button class="tab active" data-task="memory">Завдання 1 · Memory Game</button>
+    <button class="tab" data-task="slider">Завдання 2 · Slider</button>
+    <button class="tab" data-task="kanban">Завдання 3 · Kanban</button>
+    <button class="tab" data-task="cards">Завдання 4 · Cards</button>
+</nav>
+
+<main>
+    <section id="memory" class="task-section active">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Завдання 1</p>
+                <h2>Memory Pair Game</h2>
+            </div>
+            <button id="restartGame" class="ghost-btn">Рестарт</button>
+        </div>
+
+        <div class="memory-layout">
+            <aside class="settings-card">
+                <h3>Налаштування гри</h3>
+                <label>Рядки
+                    <select id="rowsSelect"><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+                </label>
+                <label>Стовпці
+                    <select id="colsSelect"><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+                </label>
+                <label>Складність
+                    <select id="difficultySelect"><option value="easy">easy — 3 хв</option><option value="normal">normal — 2 хв</option><option value="hard">hard — 1 хв</option></select>
+                </label>
+                <label>Кількість гравців
+                    <select id="playersSelect"><option value="1">1 гравець</option><option value="2">2 гравці</option></select>
+                </label>
+                <label>Ім’я гравця 1<input id="playerOneName" value="Діана" /></label>
+                <label id="playerTwoLabel" class="hidden">Ім’я гравця 2<input id="playerTwoName" value="Гравець 2" /></label>
+                <label>Кількість раундів<input id="roundsInput" type="number" min="1" max="5" value="1" /></label>
+                <div class="button-row">
+                    <button id="startGame" class="primary-btn">Розпочати гру</button>
+                    <button id="resetSettings" class="ghost-btn">Скинути</button>
+                </div>
+            </aside>
+
+            <div class="game-card">
+                <div class="stats-grid">
+                    <div><span>Таймер</span><strong id="timer">03:00</strong></div>
+                    <div><span>Ходи</span><strong id="moves">0</strong></div>
+                    <div><span>Раунд</span><strong id="roundInfo">1 / 1</strong></div>
+                    <div><span>Хід</span><strong id="turnInfo">Діана</strong></div>
+                </div>
+                <div id="memoryBoard" class="memory-board"></div>
+                <div id="gameMessage" class="message">Налаштуйте параметри та натисніть «Розпочати гру».</div>
+                <div id="roundStats" class="round-stats"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="slider" class="task-section">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Завдання 2</p>
+                <h2>Карусель зображень з конфігурацією</h2>
+            </div>
+        </div>
+        <div class="slider-layout">
+            <aside class="settings-card slider-settings">
+                <h3>Параметри ініціалізації</h3>
+                <label>Швидкість анімації, ms<input id="sliderDuration" type="number" min="150" step="50" value="650" /></label>
+                <label>Інтервал autoplay, ms<input id="sliderInterval" type="number" min="1000" step="100" value="2600" /></label>
+                <label class="check"><input id="sliderAutoplay" type="checkbox" checked /> Автоматичне прокручування</label>
+                <label class="check"><input id="sliderArrows" type="checkbox" checked /> Показувати slider-arrows</label>
+                <label class="check"><input id="sliderDots" type="checkbox" checked /> Показувати pagination / slider-dots</label>
+                <button id="applySliderConfig" class="primary-btn full">Переініціалізувати слайдер</button>
+                <pre id="sliderConfigCode" class="code-preview"></pre>
+            </aside>
+            <div id="sliderRoot" class="slider"></div>
+        </div>
+    </section>
+
+    <section id="kanban" class="task-section">
+        <div class="section-head"><div><p class="eyebrow">Завдання 3</p><h2>Kanban Board · Drag & Drop</h2></div></div>
+        <div id="kanbanBoard" class="kanban-board"></div>
+    </section>
+
+    <section id="cards" class="task-section">
+        <div class="section-head">
+            <div><p class="eyebrow">Завдання 4</p><h2>Редагована сітка мов програмування</h2></div>
+            <button id="editCards" class="primary-btn">Редагувати</button>
+        </div>
+        <p id="cardHint" class="hint">Натисніть «Редагувати» для керування картками.</p>
+        <div id="languageGrid" class="language-grid"></div>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
